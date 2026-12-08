@@ -39,6 +39,8 @@ One plugin jar supports every server version from 1.19.4 to the newest one.
   - To change code for all versions: edit it in the module that owns the file, and check the newer modules that override it.
   - Never edit files in `build/generated`, they are overwritten.
   - Do not add a file to a module if it is identical to the inherited one.
+  - To remove inherited files from a module and all newer ones, list them in `mcv.removedSources` of the module
+    (comma-separated patterns relative to the module package, e.g. `entity/**`).
 - Core loads the module classes by name: `event.PacketHandler` and `util.EntityUtil` (`GHoloMain`), and `util.EntityUtil`
   for the availability check (`VersionService`). Keep these names and constructors.
 
