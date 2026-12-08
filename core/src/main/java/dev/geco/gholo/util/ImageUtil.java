@@ -14,6 +14,7 @@ import java.util.List;
 
 public class ImageUtil {
 
+    @SuppressWarnings("deprecation")
     public static final org.bukkit.ChatColor DEFAULT_TRANSPARENCY_COLOR = org.bukkit.ChatColor.GRAY;
     public static final List<String> IMAGE_TYPES = Arrays.asList("avatar", "helm", "file", "url");
     public static final File IMAGE_FOLDER = new File(GHoloMain.getInstance().getDataFolder(), "images/");
@@ -46,6 +47,7 @@ public class ImageUtil {
         lines = toLines(toColorArray(image, width, height));
     }
 
+    @SuppressWarnings("deprecation")
     private String[] toLines(String[][] content) {
         String[] lines = new String[content[0].length];
         String transparencyColor = DEFAULT_TRANSPARENCY_COLOR.toString();

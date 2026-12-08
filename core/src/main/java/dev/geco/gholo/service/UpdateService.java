@@ -29,6 +29,7 @@ public class UpdateService {
         this.gHoloMain = gHoloMain;
     }
 
+    @SuppressWarnings("deprecation")
     public void checkForUpdates() {
         if(!gHoloMain.getConfigService().CHECK_FOR_UPDATE) return;
         checkVersion(() -> {
@@ -41,6 +42,7 @@ public class UpdateService {
         });
     }
 
+    @SuppressWarnings("deprecation")
     public void checkForUpdates(Player player) {
         if(!gHoloMain.getConfigService().CHECK_FOR_UPDATE) return;
         if(!gHoloMain.getPermissionService().hasPermission(player, "Update")) return;
@@ -66,6 +68,7 @@ public class UpdateService {
         }, false);
     }
 
+    @SuppressWarnings("deprecation")
     private void getModrinthVersion(Consumer<String> versionConsumer) {
         gHoloMain.getTaskService().run(() -> {
             try {
@@ -155,6 +158,7 @@ public class UpdateService {
         }
     }
 
+    @SuppressWarnings("deprecation")
     private void setLatestVersion(String version, Runnable runnable) {
         latestVersion = version;
         if(latestVersion == null) {

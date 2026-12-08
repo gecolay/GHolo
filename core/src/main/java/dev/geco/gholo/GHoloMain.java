@@ -223,6 +223,7 @@ public class GHoloMain extends JavaPlugin {
         interactionExporterService.unregisterInteractionExporters();
     }
 
+    @SuppressWarnings("deprecation")
     private void setupCommands() {
         getCommand("gholo").setExecutor(new GHoloCommand(this));
         getCommand("gholo").setTabCompleter(new GHoloTabComplete(this));
