@@ -79,7 +79,8 @@ tasks {
         "github" to mapOf("website" to "https://github.com/gecolay/GHolo"),
         "modrinth" to mapOf("website" to "https://modrinth.com/plugin/gholo"),
         "spigot" to mapOf("website" to "https://www.spigotmc.org/resources/GHolo.121144"),
-        "paper" to mapOf("website" to "https://hangar.papermc.io/gecolay/GHolo")
+        "paper" to mapOf("website" to "https://hangar.papermc.io/gecolay/GHolo"),
+        "curseforge" to mapOf("website" to "https://www.curseforge.com/minecraft/bukkit-plugins/gholo")
     )
 
     val resourceTasks = sources.mapValues { (sourceName, sourceProps) ->
