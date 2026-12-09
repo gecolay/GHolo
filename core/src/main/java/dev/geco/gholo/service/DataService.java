@@ -15,6 +15,7 @@ import java.util.logging.Level;
 public class DataService {
 
     protected final int MAX_RETRIES = 3;
+    private static final long VALID_CHECK_INTERVAL_NANOS = 30_000_000_000L;
 
     private final GHoloMain gHoloMain;
     private Connection connection;
@@ -26,6 +27,7 @@ public class DataService {
     private String password = null;
     private String args = "";
     private int retries = 0;
+    private long lastValidCheck = 0L;
 
     public DataService(GHoloMain gHoloMain) {
         this.gHoloMain = gHoloMain;
@@ -50,9 +52,20 @@ public class DataService {
 
     public boolean isConnected() {
         try {
-            if(connection != null && !connection.isClosed() && connection.isValid(5)) return true;
+            if(connection != null && !connection.isClosed() && connection.isValid(5)) {
+                lastValidCheck = System.nanoTime();
+                return true;
+            }
         } catch(SQLException ignored) { }
         return false;
+    }
+
+    private boolean isConnectionUsable() {
+        try {
+            if(connection == null || connection.isClosed()) return false;
+            if(System.nanoTime() - lastValidCheck < VALID_CHECK_INTERVAL_NANOS) return true;
+        } catch(SQLException e) { return false; }
+        return isConnected();
     }
 
     private boolean reconnect() {
@@ -63,6 +76,7 @@ public class DataService {
                 if(!type.equals("sqlite")) connection = getConnection(true);
                 if(connection != null) {
                     retries = 0;
+                    lastValidCheck = System.nanoTime();
                     return true;
                 }
             }
@@ -73,11 +87,13 @@ public class DataService {
     }
 
     private Connection getConnection(boolean withDatabase) throws SQLException {
-        return switch (type) {
-            case "mysql" -> DriverManager.getConnection("jdbc:mysql://" + host + ":" + port + (withDatabase ? "/" + database : "") + "?createDatabaseIfNotExist=true&useUnicode=true" + args, user, password);
-            case "sqlite" -> DriverManager.getConnection("jdbc:sqlite:" + new File(gHoloMain.getDataFolder(), "data/data.db").getPath());
-            default -> null;
-        };
+        switch(type) {
+            case "mysql":
+                return DriverManager.getConnection("jdbc:mysql://" + host + ":" + port + (withDatabase ? "/" + database : "") + "?createDatabaseIfNotExist=true&useUnicode=true" + args, user, password);
+            case "sqlite":
+                return DriverManager.getConnection("jdbc:sqlite:" + new File(gHoloMain.getDataFolder(), "data/data.db").getPath());
+        }
+        return null;
     }
 
     public void execute(String query, Object... parameters) throws SQLException {
@@ -85,6 +101,14 @@ public class DataService {
         try(PreparedStatement preparedStatement = connection.prepareStatement(query)) {
             for(int i = 1; i <= parameters.length; i++) preparedStatement.setObject(i, parameters[i - 1]);
             preparedStatement.executeUpdate();
+        }
+    }
+
+    public boolean exists(String query, Object... parameters) throws SQLException {
+        ensureConnection();
+        try(PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            for(int i = 1; i <= parameters.length; i++) preparedStatement.setObject(i, parameters[i - 1]);
+            try(ResultSet resultSet = preparedStatement.executeQuery()) { return resultSet.next(); }
         }
     }
 
@@ -96,7 +120,7 @@ public class DataService {
     }
 
     private void ensureConnection() throws SQLException {
-        if(isConnected()) return;
+        if(isConnectionUsable()) return;
         if(reconnect()) return;
         if(!reconnect()) throw new SQLException("Failed to reconnect to the " + type + " database.");
     }

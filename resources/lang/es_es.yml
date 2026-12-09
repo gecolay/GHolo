@@ -2,7 +2,7 @@ Plugin:
 
   plugin-enabled: "[P]&a ¡El plugin fue activado con exito!"
   plugin-link: "[P]&a ¡El enlace con&6 %Link%&a fue exitoso!"
-  plugin-update: "[P]&a Nueva versión disponible:&6 %NewVersion%&a!\n[P]&a Versión Actual:&6 %Version%&a!\n[P]&a Descarga la última versión:\n[P]&6 %Path%"
+  plugin-update: "[P]&a Nueva versión disponible:&6 %NewVersion%&a! Versión actual:&6 %Version%&a! Descarga la última versión:&6 %Path%"
   plugin-data: "[P]&c No se pudo establecer una conexión con el almacenamiento de datos. ¡Por favor, revisa la consola del servidor!"
   plugin-version: "[P]&c ¡El plugin no puede ser usado con esta version del servidor! (&b%Version%&c)"
   plugin-reload: "[P]&a El plugin se recargó exitosamente."
@@ -13,7 +13,7 @@ Messages:
 
   command-permission-error: "[P]&c ¡No tienes permiso para usar ese comando!"
   command-sender-error: "[P]&c ¡No puedes ejecutar este comando!"
-  command-version-error: "[P]&c ¡Version del servidor desactualizada! (&b%Version%&c)\n[P]&c Actualiza el servidor para utilizar esta función."
+  command-version-error: "[P]&c ¡Version del servidor desactualizada! (&b%Version%&c) Actualiza el servidor para utilizar esta función."
 
   command-gholo-use-error: "[P]&c /holo help"
   command-gholo-exist-error: "[P]&c ¡El holograma&6 %Holo%&c no existe!"

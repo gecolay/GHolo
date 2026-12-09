@@ -336,11 +336,12 @@ public class HoloService {
 
     public void writeHolo(GHolo holo, boolean override) throws SQLException {
         if(override) {
-            ResultSet resultSet = gHoloMain.getDataService().executeAndGet("SELECT uuid FROM gholo_holo WHERE id = ?", holo.getId());
-            while (resultSet.next()) {
-                String uuid = resultSet.getString("uuid");
-                gHoloMain.getDataService().execute("DELETE FROM gholo_holo WHERE uuid = ?", uuid);
-                gHoloMain.getDataService().execute("DELETE FROM gholo_holo_row WHERE holo_uuid = ?", uuid);
+            try(ResultSet resultSet = gHoloMain.getDataService().executeAndGet("SELECT uuid FROM gholo_holo WHERE id = ?", holo.getId())) {
+                while(resultSet.next()) {
+                    String uuid = resultSet.getString("uuid");
+                    gHoloMain.getDataService().execute("DELETE FROM gholo_holo WHERE uuid = ?", uuid);
+                    gHoloMain.getDataService().execute("DELETE FROM gholo_holo_row WHERE holo_uuid = ?", uuid);
+                }
             }
         }
         gHoloMain.getDataService().execute("INSERT INTO gholo_holo (uuid, id, location, data) VALUES (?, ?, ?, ?)",

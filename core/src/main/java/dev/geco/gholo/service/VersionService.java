@@ -61,8 +61,8 @@ public class VersionService {
         for(int i = 0; i < max; i++) {
             int sv = (i < serverVersionParts.length) ? serverVersionParts[i] : 0;
             int tv = (i < version.length) ? version[i] : 0;
-            if (sv > tv) return true;
-            if (sv < tv) return false;
+            if(sv > tv) return true;
+            if(sv < tv) return false;
         }
         return true;
     }
@@ -73,7 +73,7 @@ public class VersionService {
             if(parameters.length == 0) return mcvPackageClass.getConstructor().newInstance();
             Class<?>[] parameterTypes = Arrays.stream(parameters).map(Object::getClass).toArray(Class<?>[]::new);
             return mcvPackageClass.getConstructor(parameterTypes).newInstance(parameters);
-        } catch(Throwable e) { GHoloMain.getInstance().getLogger().log(Level.SEVERE, "Could not get package object with class name '" + className + "'!", e); }
+        } catch(Throwable e) { gHoloMain.getLogger().log(Level.SEVERE, "Could not get package object with class name '" + className + "'!", e); }
         return null;
     }
 

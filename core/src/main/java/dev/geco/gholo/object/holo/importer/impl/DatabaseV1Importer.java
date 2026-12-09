@@ -29,7 +29,7 @@ public class DatabaseV1Importer extends GHoloImporter {
         int imported = 0;
 
         try {
-            ResultSet migrateTableSet = gHoloMain.getDataService().executeAndGet(gHoloMain.getDataService().getType().equalsIgnoreCase("sqlite") ? """
+            boolean migrateTableExists = gHoloMain.getDataService().exists(gHoloMain.getDataService().getType().equalsIgnoreCase("sqlite") ? """
                         SELECT name
                         FROM sqlite_master
                         WHERE type='table' AND name='holo'
@@ -38,7 +38,7 @@ public class DatabaseV1Importer extends GHoloImporter {
                         FROM information_schema.tables
                         WHERE table_schema = DATABASE() AND table_name = 'holo'
                     """);
-            if(!migrateTableSet.next()) return new GHoloImporterResult(true, imported);
+            if(!migrateTableExists) return new GHoloImporterResult(true, imported);
         } catch(SQLException e) {
             gHoloMain.getLogger().log(Level.SEVERE, "Could not check database tables", e);
             return new GHoloImporterResult(false, imported);

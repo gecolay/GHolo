@@ -41,6 +41,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.yaml.snakeyaml.Yaml;
 
+import java.io.InputStream;
 import java.util.Map;
 
 public class GHoloMain extends JavaPlugin {
@@ -69,6 +70,8 @@ public class GHoloMain extends JavaPlugin {
     private IEntityUtil entityUtil;
     private LocationUtil locationUtil;
     private ServerConnectUtil serverConnectUtil;
+    private BStatsMetric bStatsMetric;
+    private volatile String pluginSource;
     private boolean placeholderAPILink = false;
     private boolean supportsPaperFeature = false;
     private boolean supportsTaskFeature = false;
@@ -152,7 +155,7 @@ public class GHoloMain extends JavaPlugin {
     public void onEnable() {
         if(!versionCheck()) return;
 
-        packetHandler = (PacketHandler)  versionService.getPackageObjectInstance("event.PacketHandler", this);
+        packetHandler = (PacketHandler) versionService.getPackageObjectInstance("event.PacketHandler", this);
         entityUtil = (IEntityUtil) versionService.getPackageObjectInstance("util.EntityUtil");
 
         loadPluginDependencies();
@@ -172,6 +175,7 @@ public class GHoloMain extends JavaPlugin {
 
     public void onDisable() {
         unload();
+        if(bStatsMetric != null) bStatsMetric.shutdown();
         messageService.sendMessage(Bukkit.getConsoleSender(), "Plugin.plugin-disabled");
     }
 
@@ -280,12 +284,18 @@ public class GHoloMain extends JavaPlugin {
     }
 
     public String getSource() {
-        Map<?, ?> map = (new Yaml()).load(getClassLoader().getResourceAsStream("plugin.yml"));
-        return map.get("source").toString().toLowerCase();
+        String source = pluginSource;
+        if(source != null) return source;
+        try(InputStream inputStream = getClassLoader().getResourceAsStream("plugin.yml")) {
+            Map<?, ?> map = new Yaml().load(inputStream);
+            source = map.get("source").toString().toLowerCase();
+        } catch(Throwable e) { source = "unknown"; }
+        pluginSource = source;
+        return source;
     }
 
     private void setupBStatsMetric() {
-        BStatsMetric bStatsMetric = new BStatsMetric(this, BSTATS_RESOURCE_ID);
+        bStatsMetric = new BStatsMetric(this, BSTATS_RESOURCE_ID);
 
         bStatsMetric.addCustomChart(new BStatsMetric.SimplePie("plugin_language", () -> configService.L_LANG));
         bStatsMetric.addCustomChart(new BStatsMetric.SimplePie("plugin_source", this::getSource));

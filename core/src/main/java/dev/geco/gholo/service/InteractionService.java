@@ -260,11 +260,12 @@ public class InteractionService {
 
     public void writeInteraction(GInteraction interaction, boolean override) throws SQLException {
         if(override) {
-            ResultSet resultSet = gHoloMain.getDataService().executeAndGet("SELECT uuid FROM gholo_interaction WHERE id = ?", interaction.getId());
-            while (resultSet.next()) {
-                String uuid = resultSet.getString("uuid");
-                gHoloMain.getDataService().execute("DELETE FROM gholo_interaction WHERE uuid = ?", uuid);
-                gHoloMain.getDataService().execute("DELETE FROM gholo_interaction_action WHERE interaction_uuid = ?", uuid);
+            try(ResultSet resultSet = gHoloMain.getDataService().executeAndGet("SELECT uuid FROM gholo_interaction WHERE id = ?", interaction.getId())) {
+                while(resultSet.next()) {
+                    String uuid = resultSet.getString("uuid");
+                    gHoloMain.getDataService().execute("DELETE FROM gholo_interaction WHERE uuid = ?", uuid);
+                    gHoloMain.getDataService().execute("DELETE FROM gholo_interaction_action WHERE interaction_uuid = ?", uuid);
+                }
             }
         }
         gHoloMain.getDataService().execute("INSERT INTO gholo_interaction (uuid, id, location, data) VALUES (?, ?, ?, ?)",

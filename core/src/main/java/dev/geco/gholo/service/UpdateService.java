@@ -1,7 +1,9 @@
 package dev.geco.gholo.service;
 
 import dev.geco.gholo.GHoloMain;
+import dev.geco.gholo.service.message.PaperMessageService;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.io.BufferedReader;
@@ -29,27 +31,32 @@ public class UpdateService {
         this.gHoloMain = gHoloMain;
     }
 
-    @SuppressWarnings("deprecation")
     public void checkForUpdates() {
         if(!gHoloMain.getConfigService().CHECK_FOR_UPDATE) return;
         checkVersion(() -> {
             if(isLatestVersion) return;
             for(Player player : Bukkit.getOnlinePlayers()) {
                 if(!gHoloMain.getPermissionService().hasPermission(player, "Update")) continue;
-                gHoloMain.getMessageService().sendMessage(player, "Plugin.plugin-update", "%Name%", GHoloMain.NAME, "%NewVersion%", latestVersion, "%Version%", gHoloMain.getDescription().getVersion(), "%Path%", gHoloMain.getDescription().getWebsite());
+                sendUpdateMessage(player);
             }
-            gHoloMain.getMessageService().sendMessage(Bukkit.getConsoleSender(), "Plugin.plugin-update", "%Name%", GHoloMain.NAME, "%NewVersion%", latestVersion, "%Version%", gHoloMain.getDescription().getVersion(), "%Path%", gHoloMain.getDescription().getWebsite());
+            sendUpdateMessage(Bukkit.getConsoleSender());
         });
     }
 
-    @SuppressWarnings("deprecation")
     public void checkForUpdates(Player player) {
         if(!gHoloMain.getConfigService().CHECK_FOR_UPDATE) return;
         if(!gHoloMain.getPermissionService().hasPermission(player, "Update")) return;
         checkVersion(() -> {
             if(isLatestVersion) return;
-            gHoloMain.getMessageService().sendMessage(player, "Plugin.plugin-update", "%Name%", GHoloMain.NAME, "%NewVersion%", latestVersion, "%Version%", gHoloMain.getDescription().getVersion(), "%Path%", gHoloMain.getDescription().getWebsite());
+            sendUpdateMessage(player);
         });
+    }
+
+    @SuppressWarnings("deprecation")
+    private void sendUpdateMessage(CommandSender target) {
+        String website = gHoloMain.getDescription().getWebsite();
+        Object path = target instanceof Player && gHoloMain.getMessageService() instanceof PaperMessageService ? new MessageService.RawReplacement("<click:open_url:'" + website + "'>" + website + "</click>") : website;
+        gHoloMain.getMessageService().sendMessage(target, "Plugin.plugin-update", "%Name%", GHoloMain.NAME, "%NewVersion%", latestVersion, "%Version%", gHoloMain.getDescription().getVersion(), "%Path%", path);
     }
 
     private void getGitHubVersion(Consumer<String> versionConsumer) {
@@ -62,7 +69,7 @@ public class UpdateService {
                 String tag = extractJsonValue(json, "tag_name");
                 if(tag != null && versionConsumer != null) versionConsumer.accept(tag);
             } catch(Throwable e) {
-                if (e.getMessage().contains("50")) return;
+                if(e.getMessage().contains("50")) return;
                 gHoloMain.getLogger().log(Level.WARNING, "Could not get github remote version!", e);
             }
         }, false);
@@ -85,7 +92,7 @@ public class UpdateService {
                     if(tag != null && versionConsumer != null) versionConsumer.accept(tag);
                 }
             } catch(Throwable e) {
-                if (e.getMessage().contains("50")) return;
+                if(e.getMessage().contains("50")) return;
                 gHoloMain.getLogger().log(Level.WARNING, "Could not get modrinth remote version!", e);
             }
         }, false);
