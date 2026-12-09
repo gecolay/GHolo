@@ -54,7 +54,7 @@ public class GHoloRowBlockContent extends Display.BlockDisplay implements IGHolo
         EntityDataAccessor<BlockState> blockAccessor = null;
         try {
             List<Field> fieldList = new ArrayList<>();
-            for(Field field : BlockDisplay.class.getDeclaredFields()) if(field.getType().equals(EntityDataAccessor.class)) fieldList.add(field);
+            for(Field field : Display.BlockDisplay.class.getDeclaredFields()) if(field.getType().equals(EntityDataAccessor.class)) fieldList.add(field);
             Field field = fieldList.getFirst();
             field.setAccessible(true);
             blockAccessor = (EntityDataAccessor<BlockState>) field.get(this);

@@ -54,7 +54,7 @@ public class GHoloRowItemContent extends Display.ItemDisplay implements IGHoloRo
         EntityDataAccessor<ItemStack> itemAccessor = null;
         try {
             List<Field> fieldList = new ArrayList<>();
-            for(Field field : ItemDisplay.class.getDeclaredFields()) if(field.getType().equals(EntityDataAccessor.class)) fieldList.add(field);
+            for(Field field : Display.ItemDisplay.class.getDeclaredFields()) if(field.getType().equals(EntityDataAccessor.class)) fieldList.add(field);
             Field field = fieldList.getFirst();
             field.setAccessible(true);
             itemAccessor = (EntityDataAccessor<ItemStack>) field.get(this);

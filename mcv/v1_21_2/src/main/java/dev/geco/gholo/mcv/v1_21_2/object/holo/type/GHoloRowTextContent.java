@@ -51,7 +51,7 @@ public class GHoloRowTextContent extends Display.TextDisplay implements IGHoloRo
         EntityDataAccessor<Component> textAccessor = null;
         try {
             List<Field> fieldList = new ArrayList<>();
-            for(Field field : TextDisplay.class.getDeclaredFields()) if(field.getType().equals(EntityDataAccessor.class)) fieldList.add(field);
+            for(Field field : Display.TextDisplay.class.getDeclaredFields()) if(field.getType().equals(EntityDataAccessor.class)) fieldList.add(field);
             Field field = fieldList.getFirst();
             field.setAccessible(true);
             textAccessor = (EntityDataAccessor<Component>) field.get(this);
@@ -169,7 +169,7 @@ public class GHoloRowTextContent extends Display.TextDisplay implements IGHoloRo
     }
 
     private void setRealTextOpacity(byte textOpacity) {
-        int clampedPercent = Math.max(0, Math.min(textOpacity, 100));
+        int clampedPercent = java.lang.Math.max(0, java.lang.Math.min(textOpacity, 100));
         int valueInRange26To255 = 255 - (clampedPercent * 231 / 100);
         byte signedAlphaValue = (byte) (valueInRange26To255 > 127 ? valueInRange26To255 - 256 : valueInRange26To255);
         setTextOpacity(signedAlphaValue);
