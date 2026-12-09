@@ -40,6 +40,7 @@ public class GHoloRowItemStackContent extends ItemEntity implements IGHoloRowCon
     private final GHoloMain gHoloMain;
     private final EntityDataAccessor<ItemStack> holoItemData;
 
+    @SuppressWarnings("unchecked")
     public GHoloRowItemStackContent(GHoloRow holoRow, GHoloMain gHoloMain) {
         super(EntityType.ITEM, ((CraftWorld) holoRow.getHolo().getRawLocation().getWorld()).getHandle());
         this.holoRow = holoRow;

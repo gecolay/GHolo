@@ -13,7 +13,7 @@ One plugin jar supports every server version from 1.19.4 to the newest one.
 ## Build
 
 - `./gradlew build` builds the plugin jars: `build/libs/GHolo-<version>.jar` (dev) and one per platform in `build/libs/<platform>/`.
-- The build must finish without warnings. Deprecation warnings are shown in full (`-Xlint:deprecation`).
+- The build must finish without warnings. Deprecation and unchecked warnings are shown in full (`-Xlint:deprecation`, `-Xlint:unchecked`).
 - The first build sets up a Minecraft server per version with paperweight (shared cache in `~/.gradle/caches/paperweight-userdev`), later builds reuse them.
 - `-PapiOnly=true` only builds `core` and skips every `mcv` module. JitPack uses it (`jitpack.yml`): dependents only need the API.
 - `gradle.properties` sets `paperweight.experimental.genSources=false` (no decompiled server sources, much faster setup) and a

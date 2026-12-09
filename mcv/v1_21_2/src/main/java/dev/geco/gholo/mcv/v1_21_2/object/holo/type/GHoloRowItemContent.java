@@ -45,6 +45,7 @@ public class GHoloRowItemContent extends Display.ItemDisplay implements IGHoloRo
     private final EntityDataAccessor<ItemStack> holoItemData;
     private final EntityDataAccessor<Vector3f> holoScaleData;
 
+    @SuppressWarnings("unchecked")
     public GHoloRowItemContent(GHoloRow holoRow, GHoloMain gHoloMain) {
         super(EntityType.ITEM_DISPLAY, ((CraftWorld) holoRow.getHolo().getRawLocation().getWorld()).getHandle());
         this.holoRow = holoRow;

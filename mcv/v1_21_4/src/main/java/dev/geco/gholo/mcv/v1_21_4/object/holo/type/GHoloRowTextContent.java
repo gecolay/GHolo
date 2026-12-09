@@ -41,6 +41,7 @@ public class GHoloRowTextContent extends Display.TextDisplay implements IGHoloRo
     private final EntityDataAccessor<Component> holoTextData;
     private final EntityDataAccessor<Vector3f> holoScaleData;
 
+    @SuppressWarnings("unchecked")
     public GHoloRowTextContent(GHoloRow holoRow, GHoloMain gHoloMain) {
         super(EntityType.TEXT_DISPLAY, ((CraftWorld) holoRow.getHolo().getRawLocation().getWorld()).getHandle());
         this.holoRow = holoRow;

@@ -73,7 +73,7 @@ public class FilesImporter extends GHoloImporter {
                             row.setOffset(new SimpleVector(offsetX != null ? offsetX : 0, offsetY != null ? offsetY : 0, offsetZ != null ? offsetZ : 0));
                         }
 
-                        if(rowSection.containsKey("data")) deserializeData(row.getRawData(), (HashMap<String, Object>) rowSection.get("data"));
+                        if(rowSection.containsKey("data")) deserializeData(row.getRawData(), (Map<?, ?>) rowSection.get("data"));
 
                         holo.addRow(row);
                     }
@@ -89,7 +89,7 @@ public class FilesImporter extends GHoloImporter {
         return new GHoloImporterResult(true, imported);
     }
 
-    private void deserializeData(GHoloData data, HashMap<String, Object> rawData) {
+    private void deserializeData(GHoloData data, Map<?, ?> rawData) {
         if(rawData.containsKey("range")) data.setRange(((Number) rawData.get("range")).doubleValue());
         if(rawData.containsKey("backgroundColor")) data.setBackgroundColor((String) rawData.get("backgroundColor"));
         if(rawData.containsKey("textOpacity")) data.setTextOpacity(((Number) rawData.get("textOpacity")).byteValue());

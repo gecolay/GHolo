@@ -45,6 +45,7 @@ public class GHoloRowBlockContent extends Display.BlockDisplay implements IGHolo
     private final EntityDataAccessor<BlockState> holoBlockData;
     private final EntityDataAccessor<Vector3f> holoScaleData;
 
+    @SuppressWarnings("unchecked")
     public GHoloRowBlockContent(GHoloRow holoRow, GHoloMain gHoloMain) {
         super(EntityTypes.BLOCK_DISPLAY, ((CraftWorld) holoRow.getHolo().getRawLocation().getWorld()).getHandle());
         this.holoRow = holoRow;
